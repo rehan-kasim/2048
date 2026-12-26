@@ -1,4 +1,4 @@
-# Wordle
+# 2048
 The 2048 game In React and Tailwind
 ## Description
 A Simple 2048 game With features like Undo and Reset and Smooth animation ,With Mobile Support In Built Play Now !! And Star The Repo.
