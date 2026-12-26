@@ -11,7 +11,7 @@ function App() {
     gainText = (
       <div
         key={game.gainKey}
-        classname="pointer-events-none abosolute -top-1 right-0 animate-float font-num text-sm font-semibold text-(--muted)">
+        className="pointer-events-none abosolute -top-1 right-0 animate-float font-num text-sm font-semibold text-(--muted)">
         +{game.lastGain}
       </div>
     )

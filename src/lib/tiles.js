@@ -13,7 +13,7 @@ const TILE_COLORS = {
   4096: ["#8a2eff", "#ffffff"],
 }
 
-export function getTileColor(value) {
+export function getTileColors(value) {
   const colors = TILE_COLORS[value];
 
   if (colors === undefined) {
@@ -22,7 +22,7 @@ export function getTileColor(value) {
   return { background: colors[0], text: colors[1] };
 }
 
-export function getFontsSize(value) {
+export function getFontSize(value) {
   const digits = String(value).length;
 
   if (digits <= 2) {

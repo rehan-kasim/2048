@@ -38,9 +38,9 @@ function useGame() {
         event.preventDefault();
         setGame((prev) => applyMove(prev, direction));
       } else if (lower === "u") {
-        setGame((prev) => applyMove(prev));
+        setGame((prev) => undoMove(prev));
       } else if (lower === "n") {
-        setGame((prev) => applyMove(prev.best));
+        setGame((prev) => createGame(prev.best));
       }
     }
     document.addEventListener("keydown", handleKeyDown);
@@ -58,7 +58,7 @@ function useGame() {
       const start = mouseStart.current;
       mouseStart.current = null;
       const dx = event.clientX - start.x;
-      const dy = event.clientX - start.y;
+      const dy = event.clientY - start.y;
       const direction = getSwipeDirection(dx, dy, 30);
       if (direction !== null) {
         setGame((prev) => applyMove(prev, direction));
@@ -69,7 +69,7 @@ function useGame() {
     return () => {
       window.removeEventListener("mouseup", handleMouseUp);
     }
-  })
+  },[])
 
   useEffect(() => {
     let hasGone = false;
@@ -118,7 +118,7 @@ function useGame() {
   }
 
   function onTouchStart(event) {
-    const touch = event.tounches[0];
+    const touch = event.touches[0];
     touchStart.current = {x: touch.clientX, y: touch.clientY}
   }
 

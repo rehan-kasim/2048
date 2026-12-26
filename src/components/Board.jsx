@@ -1,5 +1,5 @@
 import { SIZE } from '../lib/game.js';
-import { getTileColors } from '../lib/tiles.js';
+import { getTileColors,getFontSize } from '../lib/tiles.js';
 
 const GAP = 2.6;
 const CELL_SIZE = (100 - GAP * (SIZE + 1)) / SIZE;

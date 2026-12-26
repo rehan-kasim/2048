@@ -3,14 +3,14 @@ export const GOAL = 2048;
 const MAX_HISTORY = 30;
 
 function getLiveTiles(tiles) {
-  return tiles.flter((tile) => tile.gone === false);
+  return tiles.filter((tile) => tile.gone === false);
 }
 
 function cleanTiles(tiles) {
   const result = [];
   const live = getLiveTiles(tiles);
 
-  for (let i = 1; i < live.length; i++){
+  for (let i = 0; i < live.length; i++){
     result.push({ ...live[i], isNew: false, popped: false, });
   }
   return result;
@@ -36,7 +36,7 @@ function getEmptyCells(tiles) {
   const grid = makeGrid(getLiveTiles(tiles));
   const empty = [];
 
-  for (let row = 0; row < SIZE; col++){
+  for (let row = 0; row < SIZE; row++){
     for (let col = 0; col < SIZE; col++){
       if (grid[row][col] === null) {
         empty.push({ row: row,col:col})
@@ -52,7 +52,7 @@ function addRandomTile(tiles, nextId) {
 
   if (empty.length === 0) {
     return (
-      { tiles: tiles, nextiId: nextId, }
+      { tiles: tiles, nextId: nextId, }
     )
   }
 
@@ -91,7 +91,7 @@ export function canMove(tiles) {
       if (col + 1 < SIZE && grid[row][col + 1].value === value) {
         return true;
       }
-      if (row + 1< SIZE && grid[row][col + 1].value === value) {
+      if (row + 1< SIZE && grid[row + 1][col].value === value) {
         return true;
       }
     }
@@ -115,14 +115,14 @@ function getLine(index, direction) {
 
   for (let k = 0; k < SIZE; k++){
     let j = k;
-
+    
     if (direction === "right" || direction === "down") {
       j = SIZE - 1 - k;
     }
-    else if (direction === "left" || direction === "right") {
-      line.push({ row: index, col: j, })
+    if (direction === "left" || direction === "right") {
+      line.push({ row: index, col: j });
     } else {
-      line.push({ row: j, col: index, });
+      line.push({ row: j, col: index });
     }
   }
 
@@ -191,12 +191,12 @@ export function createGame(best) {
     keepGoing: false,
     lastGain: 0,
     gainKey: 0,
-    shakeCount,
+    shakeCount: 0,
   })
 }
 
 export function isGameOver(game) {
-  return canMove(game.tiles === false);
+  return canMove(game.tiles) === false;
 }
 
 export function isWinShown(game) {
@@ -261,7 +261,7 @@ export function undoMove(game) {
 }
 
 export function keepPlaying(game) {
-  return ({...game,tiles: getLiveTiles(game.tiles)})
+  return ({ ...game, keepGoing: true })
 }
 
 export function removeGoneTiles(game) {
