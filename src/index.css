@@ -24,7 +24,53 @@
   }
 }
 
+/* Fonts and animations used by the game */
 @theme {
   --font-body: "Outfit", system-ui, sans-serif;
   --font-num: "Unbounded", "Outfit", system-ui, sans-serif;
+
+  --animate-appear: appear 0.2s 0.1s backwards;
+  --animate-pop: pop 0.2s 0.1s;
+  --animate-float: float 0.7s forwards;
+  --animate-fade-in: fade-in 0.35s 0.35s backwards;
+  --animate-shake: shake 0.22s;
+
+  @keyframes appear {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pop {
+    50% {
+      transform: scale(1.16);
+    }
+  }
+
+  @keyframes float {
+    to {
+      transform: translateY(-22px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes shake {
+    25% {
+      transform: translateX(-5px);
+    }
+    75% {
+      transform: translateX(5px);
+    }
+  }
 }
