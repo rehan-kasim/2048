@@ -1,1 +1,30 @@
 @import "tailwindcss";
+
+:root {
+  --bg: #dde4f6;
+  --ink: #18206b;
+  --muted: #5d68a8;
+  --board: #2a35a0;
+  --cell: #3643b4;
+  --btn: #2a35a0;
+  --btn-t: #eef1ff;
+  --ov: rgba(24, 32, 107, 0.82);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1140;
+    --ink: #e6eaff;
+    --muted: #8a93d6;
+    --board: #1a2380;
+    --cell: #222c95;
+    --btn: #2d39b0;
+    --btn-t: #eef1ff;
+    --ov: rgba(8, 12, 50, 0.85);
+  }
+}
+
+@theme {
+  --font-body: "Outfit", system-ui, sans-serif;
+  --font-num: "Unbounded", "Outfit", system-ui, sans-serif;
+}
